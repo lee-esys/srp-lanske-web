@@ -628,6 +628,15 @@ test('team progress requires parent and validates identities and revisions', asy
   await assertFails(shared.doc(
     'team_schedules/TEAM0001/schedule_progress/generated-team-2',
   ).set(wrong));
+
+  // A self-consistent progress document still cannot target a different
+  // generated schedule from the one saved in the parent team share.
+  await assertFails(shared.doc(
+    'team_schedules/TEAM0001/schedule_progress/generated-team-2',
+  ).set(teamProgressData('generated-team-2')));
+  await assertFails(shared.doc(
+    'team_schedules/TEAM0001/schedule_progress/generated-team-2/matches/r1_c1',
+  ).set(teamMatchData('generated-team-2')));
   const progress = (await progressRef.get()).data();
   progress.completed_match_count = 1;
   progress.revision = 2;
