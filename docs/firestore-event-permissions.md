@@ -130,8 +130,9 @@ However, public access is bounded by Firestore Rules:
 - After creation, only `display`, `scores`, `updated_at`, and bounded
   provenance metadata may be changed. Team setup, schedule snapshot,
   document identity, and creation metadata cannot be replaced.
-- Team progress and match documents require an existing parent team schedule,
-  validated team identities and revision updates. Deletes remain denied.
+- Team progress and match documents must refer to the generated schedule ID
+  saved in the parent team schedule, with validated team identities and
+  revision updates. Deletes remain denied.
 
 This is *not* owner-based authorization. Anyone able to address an existing
 team schedule by ID can still alter permitted display, scores, or match state.
