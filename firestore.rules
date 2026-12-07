@@ -1359,6 +1359,12 @@ service cloud.firestore {
         && isValidCreatedProvenance(data);
     }
 
+    function isTeamProgressForSavedSchedule(shareId, generatedScheduleId) {
+      let parent = get(/databases/$(database)/documents/team_schedules/$(shareId));
+      return parent.data.get('snapshot', {}).get('generated_schedule_id', null)
+        == generatedScheduleId;
+    }
+
     match /team_schedules/{shareId} {
       allow get: if true;
       allow list: if false;
@@ -1367,19 +1373,19 @@ service cloud.firestore {
       allow delete: if false;
 
       match /schedule_progress/{generatedScheduleId} {
-        allow get, list: if exists(/databases/$(database)/documents/team_schedules/$(shareId));
-        allow create: if exists(/databases/$(database)/documents/team_schedules/$(shareId))
+        allow get, list: if isTeamProgressForSavedSchedule(shareId, generatedScheduleId);
+        allow create: if isTeamProgressForSavedSchedule(shareId, generatedScheduleId)
           && isValidTeamProgressCreate(generatedScheduleId);
-        allow update: if exists(/databases/$(database)/documents/team_schedules/$(shareId))
+        allow update: if isTeamProgressForSavedSchedule(shareId, generatedScheduleId)
           && resource.data.schedule_type == 'team'
           && isValidProgressUpdate();
         allow delete: if false;
 
         match /matches/{matchKey} {
-          allow get, list: if exists(/databases/$(database)/documents/team_schedules/$(shareId));
-          allow create: if exists(/databases/$(database)/documents/team_schedules/$(shareId))
+          allow get, list: if isTeamProgressForSavedSchedule(shareId, generatedScheduleId);
+          allow create: if isTeamProgressForSavedSchedule(shareId, generatedScheduleId)
             && isValidTeamMatchCreate(generatedScheduleId);
-          allow update: if exists(/databases/$(database)/documents/team_schedules/$(shareId))
+          allow update: if isTeamProgressForSavedSchedule(shareId, generatedScheduleId)
             && resource.data.schedule_type == 'team'
             && isValidMatchUpdate();
           allow delete: if false;
