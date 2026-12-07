@@ -1228,22 +1228,7 @@ service cloud.firestore {
 
     // Team schedules permit public collaboration, but never arbitrary writes.
     function isValidTeamShareId(shareId) {
-      return shareId.matches('^[0-9A-Z]{8}
-
-    // Existing core-generated data is readable from the client,
-    // but client writes are not allowed.
-    match /{collectionId}/{documentId} {
-      allow read: if isReadOnlyCoreCollection(collectionId);
-      allow create, update, delete: if false;
-    }
-
-    // Deny any collection or document path that is not explicitly handled above.
-    match /{document=**} {
-      allow read, write: if false;
-    }
-  }
-}
-);
+      return shareId.matches('^[0-9A-Z]{8}$');
     }
 
     function isValidTeamSetup(setup) {
