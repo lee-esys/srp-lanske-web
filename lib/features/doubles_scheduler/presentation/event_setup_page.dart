@@ -34,6 +34,7 @@ class EventSetupPage extends StatefulWidget {
 
 class _EventSetupPageState extends State<EventSetupPage> {
   final _formKey = GlobalKey<FormState>();
+  final _setupScrollController = ScrollController();
   final _menuHintController = DoublesNavigationMenuHintController();
 
   final _urlController = TextEditingController();
@@ -122,6 +123,7 @@ class _EventSetupPageState extends State<EventSetupPage> {
 
   @override
   void dispose() {
+    _setupScrollController.dispose();
     _urlController.dispose();
     _courtsController.dispose();
     _playerCountController.dispose();
@@ -756,6 +758,17 @@ class _EventSetupPageState extends State<EventSetupPage> {
     });
   }
 
+  void _scrollToAbout() {
+    FocusScope.of(context).unfocus();
+    if (!_setupScrollController.hasClients) return;
+
+    _setupScrollController.animateTo(
+      _setupScrollController.position.maxScrollExtent,
+      duration: const Duration(milliseconds: 450),
+      curve: Curves.easeInOut,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -795,8 +808,18 @@ class _EventSetupPageState extends State<EventSetupPage> {
                 child: Opacity(
                   opacity: _isLoadingEvent ? 0.5 : 1,
                   child: ListView(
+                    controller: _setupScrollController,
                     padding: const EdgeInsets.all(4),
                     children: [
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          onPressed: _scrollToAbout,
+                          icon: const Icon(Icons.info_outline, size: 18),
+                          label: Text(l10n.aboutLanskeAction),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
                       Text(
                         l10n.eventSetupInstruction,
                         style: const TextStyle(fontSize: 16),
@@ -875,7 +898,26 @@ class _EventSetupPageState extends State<EventSetupPage> {
                         canRemovePlayer: _canRemovePlayer,
                         onRemovePlayer: _removePlayerAt,
                       ),
-                      const SizedBox(height: 80),
+                      const SizedBox(height: 40),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.aboutLanskeTitle,
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 12),
+                            Text(l10n.aboutLanskeDescription),
+                            const SizedBox(height: 8),
+                            Text(l10n.aboutLanskeFeatures),
+                            const SizedBox(height: 8),
+                            Text(l10n.aboutLanskeAccount),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 32),
                     ],
                   ),
                 ),
