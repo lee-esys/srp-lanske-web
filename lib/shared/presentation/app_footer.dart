@@ -11,7 +11,7 @@ class AppFooter extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
 
     return Material(
-      color: Theme.of(context).colorScheme.surface,
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 6, 12, 8),
         child: Column(
