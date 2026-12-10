@@ -1,6 +1,6 @@
 class AppConfig {
   static const String appName = 'Lanske';
-  static const String releaseVersion = '0.2.0+2';
+  static const String releaseVersion = '0.2.0+3';
 
   // Firebase target is independent of provenance LANSKE_APP_ENV.
   // Never silently fall back to production for an invalid target.
