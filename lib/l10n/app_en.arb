@@ -196,6 +196,13 @@
   "@matchTableList": {
     "description": "Menu item label for the saved/generated match table list."
   },
+  "aboutLanskeAction": "About Lanske",
+  "aboutLanskeTitle": "About Lanske",
+  "aboutLanskeDescription": "Lanske is a web app for creating and sharing tennis doubles match schedules.",
+  "aboutLanskeFeatures": "It balances play time, breaks, partners, and opponents, and supports match progress and result tracking.",
+  "aboutLanskeAccount": "Sign in to view your schedules and participation history.",
+  "privacyPolicyLink": "Privacy Policy",
+  "termsOfServiceLink": "Terms of Service",
   "eventSetupInstruction": "Paste a URL or enter the court and player counts manually.",
   "@eventSetupInstruction": {
     "description": "Instruction text on the event setup page."
