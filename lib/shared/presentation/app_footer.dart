@@ -22,7 +22,8 @@ class AppFooter extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 TextButton(
-                  onPressed: () => openExternalUrl('${Uri.base.origin}/privacy/'),
+                  onPressed: () =>
+                      openExternalUrl('${Uri.base.origin}/privacy/'),
                   child: Text(l10n.privacyPolicyLink),
                 ),
                 const Text('·'),

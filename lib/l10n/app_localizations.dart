@@ -350,6 +350,48 @@ abstract class AppLocalizations {
   /// **'操作ヒントを表示'**
   String get doublesNavigationShowHint;
 
+  /// No description provided for @aboutLanskeAction.
+  ///
+  /// In ja, this message translates to:
+  /// **'らんすけとは？'**
+  String get aboutLanskeAction;
+
+  /// No description provided for @aboutLanskeTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'らんすけとは？'**
+  String get aboutLanskeTitle;
+
+  /// No description provided for @aboutLanskeDescription.
+  ///
+  /// In ja, this message translates to:
+  /// **'テニスのダブルス対戦表を作成・共有できるWebアプリです。'**
+  String get aboutLanskeDescription;
+
+  /// No description provided for @aboutLanskeFeatures.
+  ///
+  /// In ja, this message translates to:
+  /// **'出場・休憩・ペア・対戦相手の偏りを抑えた組み合わせを生成し、試合の進行や結果も記録できます。'**
+  String get aboutLanskeFeatures;
+
+  /// No description provided for @aboutLanskeAccount.
+  ///
+  /// In ja, this message translates to:
+  /// **'ログインすると、自分の対戦表や参加履歴を確認できます。'**
+  String get aboutLanskeAccount;
+
+  /// No description provided for @privacyPolicyLink.
+  ///
+  /// In ja, this message translates to:
+  /// **'プライバシーポリシー'**
+  String get privacyPolicyLink;
+
+  /// No description provided for @termsOfServiceLink.
+  ///
+  /// In ja, this message translates to:
+  /// **'利用規約'**
+  String get termsOfServiceLink;
+
   /// Instruction text on the event setup page.
   ///
   /// In ja, this message translates to:
