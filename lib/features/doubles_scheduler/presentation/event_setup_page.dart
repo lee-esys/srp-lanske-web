@@ -906,7 +906,9 @@ class _EventSetupPageState extends State<EventSetupPage> {
                           children: [
                             Text(
                               l10n.aboutLanskeTitle,
-                              style: Theme.of(context).textTheme.titleMedium,
+                              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             const SizedBox(height: 12),
                             Text(l10n.aboutLanskeDescription),

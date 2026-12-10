@@ -280,6 +280,7 @@ class _AppFooterHostState extends State<AppFooterHost> {
       child: NotificationListener<ScrollNotification>(
         onNotification: _handleScrollNotification,
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(child: widget.child),
             if (showFooter)
