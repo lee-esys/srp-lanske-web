@@ -196,6 +196,13 @@
   "@doublesNavigationShowHint": {
     "description": "Action label for showing the doubles operation menu hint again."
   },
+  "aboutLanskeAction": "らんすけとは？",
+  "aboutLanskeTitle": "らんすけとは？",
+  "aboutLanskeDescription": "テニスのダブルス対戦表を作成・共有できるWebアプリです。",
+  "aboutLanskeFeatures": "出場・休憩・ペア・対戦相手の偏りを抑えた組み合わせを生成し、試合の進行や結果も記録できます。",
+  "aboutLanskeAccount": "ログインすると、自分の対戦表や参加履歴を確認できます。",
+  "privacyPolicyLink": "プライバシーポリシー",
+  "termsOfServiceLink": "利用規約",
   "eventSetupInstruction": "URLを貼るか、手動で面数・人数を入力してください。",
   "@eventSetupInstruction": {
     "description": "Instruction text on the event setup page."

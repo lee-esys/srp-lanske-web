@@ -145,6 +145,28 @@ class AppLocalizationsJa extends AppLocalizations {
   String get doublesNavigationShowHint => '操作ヒントを表示';
 
   @override
+  String get aboutLanskeAction => 'らんすけとは？';
+
+  @override
+  String get aboutLanskeTitle => 'らんすけとは？';
+
+  @override
+  String get aboutLanskeDescription => 'テニスのダブルス対戦表を作成・共有できるWebアプリです。';
+
+  @override
+  String get aboutLanskeFeatures =>
+      '出場・休憩・ペア・対戦相手の偏りを抑えた組み合わせを生成し、試合の進行や結果も記録できます。';
+
+  @override
+  String get aboutLanskeAccount => 'ログインすると、自分の対戦表や参加履歴を確認できます。';
+
+  @override
+  String get privacyPolicyLink => 'プライバシーポリシー';
+
+  @override
+  String get termsOfServiceLink => '利用規約';
+
+  @override
   String get eventSetupInstruction => 'URLを貼るか、手動で面数・人数を入力してください。';
 
   @override

@@ -150,6 +150,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get doublesNavigationShowHint => 'Show operation hint';
 
   @override
+  String get aboutLanskeAction => 'About Lanske';
+
+  @override
+  String get aboutLanskeTitle => 'About Lanske';
+
+  @override
+  String get aboutLanskeDescription =>
+      'Lanske is a web app for creating and sharing tennis doubles match schedules.';
+
+  @override
+  String get aboutLanskeFeatures =>
+      'It balances play time, breaks, partners, and opponents, and supports match progress and result tracking.';
+
+  @override
+  String get aboutLanskeAccount =>
+      'Sign in to view your schedules and participation history.';
+
+  @override
+  String get privacyPolicyLink => 'Privacy Policy';
+
+  @override
+  String get termsOfServiceLink => 'Terms of Service';
+
+  @override
   String get eventSetupInstruction =>
       'Paste a URL or enter the court and player counts manually.';
 
