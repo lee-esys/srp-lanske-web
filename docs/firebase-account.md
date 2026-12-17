@@ -90,6 +90,8 @@ Enable the **Email/Password** sign-in provider in Firebase Console before testin
 
 The UI performs only basic input validation. Firebase Authentication remains authoritative for password policy and authentication errors.
 
+Firebase Authentication's email templates, custom sender domain, Reply-To, action URL, and actual delivery tests are documented in [`firebase-auth-email.md`](./firebase-auth-email.md). These settings are separate from the Web runtime `authDomain`.
+
 ## Google login
 
 Google is the first federated provider implemented for the ver0.2.0 MVP.
@@ -107,6 +109,8 @@ The generated `firebase_options.dart` keeps the Firebase-managed `firebaseapp.co
 For Web initialization, Lanske overrides only the runtime `authDomain` to `lanske.jp` with `FirebaseOptions.copyWith()`. This keeps the custom-domain choice outside the generated file so a later `flutterfire configure` does not silently revert the intended runtime setting.
 
 The custom domain requires corresponding Firebase Authentication Authorized Domains and Google OAuth redirect configuration, including the Firebase Hosting Auth handler path under `lanske.jp`.
+
+Google Auth Platform branding (public app name, logo, support contact, privacy and terms URLs) is configured in Google Cloud Console. The Google login handler (`/__/auth/handler`) is distinct from the email action handler (`/__/auth/action`); see [`firebase-auth-email.md`](./firebase-auth-email.md) for current production settings and the deferred action-URL issue #277.
 
 ## Anonymous account transition
 
