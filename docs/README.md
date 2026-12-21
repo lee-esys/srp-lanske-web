@@ -28,6 +28,9 @@ Lanske を使う人が、機能・使い方・注意点を確認するための�
 - [Contributing Guide](contributing.md)
 - [Codespaces での実機表示確認](codespaces-device-testing.md)
 - [Firebase Hosting deploy memo](firebase-hosting-deploy.md)
+- [Firebase Authentication 認証メール・Google認証ブランド運用メモ](firebase-auth-email.md)
+- [Firebase Auth foundation](firebase-auth.md)
+- [Lanske account login](firebase-account.md)
 - [ver0.1 リリース前チェックリスト](release-checklist-ver0.1.md)
 
 ---

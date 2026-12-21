@@ -81,13 +81,13 @@ A replacement anonymous user is not created immediately. The next operation that
 
 Firebase is initialized independently of `LANSKE_EVENT_REPOSITORY` because Auth is now an application-wide service rather than a Firestore-repository implementation detail.
 
-For Web, the current generated Firebase options point to the `lanske-srp` project. This means local, Codespaces, and Hosting Preview builds can use the same Firebase Auth user pool unless the environment configuration is separated in a later issue.
+The default production Firebase target uses `lanske-srp`. An explicitly configured dev Web target uses `srp-lanske-web-dev` with separate Firebase Auth users. `LANSKE_APP_ENV` controls saved-event provenance, not the Firebase target. Local, Codespaces, or Hosting Preview builds can still target production if configured that way; verify `LANSKE_FIREBASE_PROJECT` and the associated Web SDK values before testing. See the root README's Firebase environment instructions.
 
 ## Firebase Console setup
 
 Before testing Anonymous Auth, enable the Anonymous sign-in provider for the Firebase project used by the Web build.
 
-For web #202 only Anonymous Auth is required. Email/Password, Google, Apple, X, authorized domains, and provider callback configuration are handled when the corresponding account-login work starts.
+Web #202 originally required only Anonymous Auth. Email/Password and Google were introduced in the subsequent registered-account work (#203); their settings are described in [`firebase-account.md`](./firebase-account.md). Production authentication email and branding operations are recorded in [`firebase-auth-email.md`](./firebase-auth-email.md).
 
 Anonymous account automatic cleanup is not enabled as part of this issue.
 

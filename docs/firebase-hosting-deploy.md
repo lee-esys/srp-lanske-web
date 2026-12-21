@@ -220,6 +220,8 @@ DNS 設定時の注意:
 - Firebase Console で domain verification と SSL certificate の発行・接続完了を確認する。
 - 証明書発行前に HTTPS アクセスすると警告が出る場合があるため、接続済みになってからブラウザで再確認する。
 
+Firebase Authentication の認証メール送信元を `noreply@lanske.jp` にするための SPF / DKIM / 検証用 DNS レコードは、上記の Hosting 用レコードとは別の用途。認証メール用の設定・検証結果は [`firebase-auth-email.md`](./firebase-auth-email.md) に記録する。実際の DNS VALUE は管理画面と各サービスの現行設定を正本とし、過去の表をそのままコピーしない。認証用 TXT レコードや DKIM 用 CNAME を Hosting の設定変更で誤削除しないこと。
+
 確認例:
 
 ```bash
